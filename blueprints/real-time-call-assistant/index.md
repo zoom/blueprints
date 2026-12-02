@@ -1,5 +1,5 @@
 ---
-title: "Real-time call assistant Zoom Phone agents"
+title: "Real-time call assistant for Zoom Phone agents"
 slug: "real-time-call-assistant"
 description: >-
   Build a real-time phone agent assistant panel that lives inside of Zoom Phone. Stream audio and transcript with RTMS to display a live call transcript, a rolling call summary,
@@ -8,11 +8,13 @@ products: ["rtms", "phone", "zoom-apps"]
 verticals: ["agents"]
 solution_types: ["real-time-analysis", "transcription-summarization"]
 author: "Elisa Levet"
-status: "draft"
-updated: 2026-11-16
+status: "published"
+hero_image: "images/hero.png"
+updated: 2026-12-02
 github_repo: "https://github.com/zoom/phone-rtms-auto"
+demo_url: "https://youtu.be/fWEJn6DV99Q"
 tags: ["zoom phone", "rtms", "agent assist"]
-seo_title: "Live call transcripts and keyword prompts in Zoom Phone"
+seo_title: "Real-time call assistant for Zoom Phone agents (RTMS, Zoom Apps)"
 seo_keywords: ["zoom phone live transcript", "zoom phone rtms app", "zoom phone agent assist", "realtime call summary zoom phone"]
 license_required: true
 license_note: "Requires a Zoom Phone license and RTMS entitlement"
@@ -46,7 +48,7 @@ Agents listen, look things up, and take notes at the same time, which makes it h
   <img src="images/app-preview.png" alt="Zoom App for Phone " width="640" />
 </div>
 
-<!-- DEMO VIDEO PLACEHOLDER: 30 seconds to 6 minutes, linked as [Watch the demo](https://www.youtube.com/watch?v=...) -->
+<YouTube id="fWEJn6DV99Q" />
 
 ## Architecture
 
