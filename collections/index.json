@@ -1,10 +1,12 @@
 {
+  "playlist_url": "https://www.youtube.com/playlist?list=PLQVj0tngZj5s",
   "collections": [
     {
       "slug": "agents",
       "title": "Agents",
       "description": "AI-powered agents that listen, analyze, and take action during Zoom meetings.",
       "icon": "agent",
+      "image": "images/zoom-collection-agents-800x450.png",
       "featured": true,
       "order": 1,
       "blueprints": [
@@ -12,6 +14,7 @@
         "human-in-the-loop",
         "migrate-bot-to-rtms",
         "openai-meeting-voice-agent",
+        "real-time-call-assistant",
         "realtime-sales-coach",
         "send-transcripts-to-llms",
         "transcripts-to-mcp"
@@ -22,6 +25,7 @@
       "title": "Enterprise",
       "description": "Production-ready integrations for compliance, analytics, and data workflows.",
       "icon": "enterprise",
+      "image": "images/zoom-collection-enterprise-800x450.png",
       "featured": true,
       "order": 2,
       "blueprints": [
@@ -38,6 +42,7 @@
       "title": "Embedded Video",
       "description": "Embed Zoom meetings and video experiences directly in your applications.",
       "icon": "video",
+      "image": "images/zoom-collection-embedded-video-800x450.png",
       "featured": true,
       "order": 3,
       "blueprints": [
@@ -52,6 +57,7 @@
       "title": "Transcription & Analytics",
       "description": "Capture, store, and analyze meeting transcripts and recordings.",
       "icon": "analytics",
+      "image": "images/zoom-collection-transcription-analytics-800x450.png",
       "featured": true,
       "order": 4,
       "blueprints": [
@@ -65,6 +71,7 @@
       "title": "AI Assistants",
       "description": "AI-powered tools that help you capture, analyze, and act on meeting content.",
       "icon": "ai-assistant",
+      "image": "images/zoom-collection-ai-assistants-800x450.png",
       "featured": true,
       "order": 5,
       "blueprints": [
@@ -81,6 +88,7 @@
       "title": "Compliance & Security",
       "description": "Monitor meetings for compliance, detect fraud, and ensure security.",
       "icon": "shield",
+      "image": "images/zoom-collection-compliance-security-800x450.png",
       "featured": true,
       "order": 6,
       "blueprints": [
@@ -93,6 +101,7 @@
       "title": "Apps",
       "description": "Embedded video experiences and Zoom Apps for custom applications.",
       "icon": "apps",
+      "image": "images/zoom-collection-apps-800x450.png",
       "featured": false,
       "blueprints": [
         "content-moderation-and-detection",
@@ -107,6 +116,7 @@
       "title": "Agent Workflows",
       "description": "Autonomous AI agents that take action on your behalf with human oversight.",
       "icon": "agent",
+      "image": "images/zoom-collection-agent-workflows-800x450.png",
       "featured": false,
       "blueprints": [
         "human-in-the-loop",
@@ -119,9 +129,11 @@
       "title": "Phone & Contact Center",
       "description": "Build integrations for Zoom Phone and Contact Center.",
       "icon": "contact-center",
+      "image": "images/zoom-collection-phone-contact-center-800x450.png",
       "featured": false,
       "blueprints": [
-        "engagement-remote-access"
+        "engagement-remote-access",
+        "real-time-call-assistant"
       ]
     }
   ]
