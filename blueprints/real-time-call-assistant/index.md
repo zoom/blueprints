@@ -2,7 +2,7 @@
 title: "Real-time call assistant for Zoom Phone agents"
 slug: "real-time-call-assistant"
 description: >-
-  Build a real-time phone agent assistant panel that lives inside of Zoom Phone. Stream audio and transcript with RTMS to display a live call transcript, a rolling call summary,
+  Build a real-time phone agent assistant panel that lives inside Zoom Phone. Stream audio and transcript with RTMS to display a live call transcript, a rolling call summary,
   and keyword-triggered agent prompts.
 products: ["rtms", "phone", "zoom-apps"]
 verticals: ["agents"]
@@ -22,14 +22,14 @@ stack: "Node · Express · React · Redis · Docker"
 ---
 
 
-A real-time phone call assistant streams call transcripts and audio from RTMS and displays them in a Zoom Surface App that runs inside the Zoom Phone client. The panel shows live call context, a speaker-labeled transcript, a summary bullet every 30 seconds, and keyword chips with suggested agent prompts. Every panel updates while the call is in progress.
-
 Agents listen, look things up, and take notes at the same time, which makes it hard to act on information while the call is live. A real-time phone agent assistant surfaces key points as the conversation happens, so agents can stay focused on the caller instead of switching context.
+
+A real-time phone call assistant streams call transcripts and audio from RTMS and displays them in a Zoom Surface App that runs inside the Zoom Phone client. The panel shows live call context, a speaker-labeled transcript, a summary bullet every 30 seconds, and keyword chips with suggested agent prompts. Every panel updates while the call is in progress.
 
 **What you'll need:**
 
 - A [Zoom Phone](https://www.zoom.com/en/products/phone/) license enabled in your account.
-- Transcript and audio access via [RTMS](https://developers.zoom.us/docs/rtms/phone) (requires [Zoom Developer pack](https://zoom.us/pricing/developer?_gl=1*130nhse*_gcl_au*NTQ5ODU1MjIwLjE3OTMxMjIyMzEuMTQyMTI3MjAzLjE3OTUxMTYyOTMuMTc5NTExNjI5My42Nzg4NzIzMDkuMTc5NTExNjI5My4xNzk1MTE2Mjkz*_ga*Nzk3Mjc3MTExLjE3NzQzNjE5NjA.*_ga_L8TBF28DDX*czE3OTUxODc5ODAkbzEzMyRnMSR0MTc5NTE4Nzk4MSRqNTkkbDAkaDA.) credits; free trial credits are available)
+- Transcript and audio access via [RTMS](https://developers.zoom.us/docs/rtms/phone) (requires [Zoom Developer Pack](https://zoom.us/pricing/developer) credits; free trial credits are available)
 - A [Zoom General App](https://developers.zoom.us/docs/zoom-apps/) with Surface feature enabled to display the agent assistant during the call. 
 - Node.js 18 or later, Docker and Docker Compose, and [ngrok](https://ngrok.com/docs/getting-started) for a public HTTPS URL during development
 - Redis for OAuth token storage (provided by Docker Compose) and FFmpeg for WAV output (included in the RTMS container image)
@@ -545,7 +545,7 @@ The keyword rules and the tuning constants are the main customization points.
 
 ## App Manifest
 
-The [`manifest.json`](manifest.json) in this folder describes the Zoom General App. Use it as a reference for the settings in the Zoom Marketplace, or validate it with `npm run validate-zoom-manifest -- real-time-phone-call-assistant`.
+The [`manifest.json`](manifest.json) in this folder describes the Zoom General App. Use it as a reference for the settings in the Zoom Marketplace, or validate it with `npm run validate-zoom-manifest -- real-time-call-assistant`.
 
 **Scopes:**
 
