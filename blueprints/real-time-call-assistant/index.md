@@ -1,6 +1,6 @@
 ---
-title: "Real-time phone call assistant in Zoom Phone"
-slug: "real-time-phone-call-assistant"
+title: "Real-time call assistant Zoom Phone agents"
+slug: "real-time-call-assistant"
 description: >-
   Build a real-time phone agent assistant panel that lives inside of Zoom Phone. Stream audio and transcript with RTMS to display a live call transcript, a rolling call summary,
   and keyword-triggered agent prompts.
@@ -42,7 +42,9 @@ Agents listen, look things up, and take notes at the same time, which makes it h
 - **Secure access**: OAuth 2.0 with automatic token refresh and per-user token storage in Redis
 
 
-<!-- SCREENSHOT PLACEHOLDER: the panel mid-call, showing all four sections. Save as images/panel-live-call.png and reference it here. -->
+<div align="center">
+  <img src="images/app-preview.png" alt="Zoom App for Phone " width="640" />
+</div>
 
 <!-- DEMO VIDEO PLACEHOLDER: 30 seconds to 6 minutes, linked as [Watch the demo](https://www.youtube.com/watch?v=...) -->
 
