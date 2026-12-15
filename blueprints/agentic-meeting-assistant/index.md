@@ -4,7 +4,7 @@ slug: "agentic-meeting-assistant"
 description: >-
   Build an AI agent that listens to voice commands during live Zoom meetings,
   takes action with user approval, and shows its presence through the Dynamic
-  Indicator—all without joining as a bot participant.
+  Indicator. No bot participant required.
 products: ["rtms", "zoom-apps"]
 verticals: ["agents"]
 solution_types: ["real-time-analysis", "transcription-summarization"]
@@ -25,15 +25,15 @@ deploy:
   - { label: "Railway", url: "https://railway.app/new?repo=https://github.com/zoom/arlo" }
 ---
 
-An agentic meeting assistant responds to spoken commands during live meetings. Say "Arlo, summarize what we discussed" and the AI extracts key points from the transcript. Say "Arlo, post the notes to chat" and they appear for everyone. The agent runs inside your Zoom app, streams transcripts via RTMS, picks tools to fulfill requests, asks for approval when needed, and executes actions—all without joining as a bot participant.
+An agentic meeting assistant responds to spoken commands during live meetings. Say "Arlo, summarize what we discussed" and the AI extracts key points from the transcript. Say "Arlo, post the notes to chat" and they appear for everyone. The agent runs inside your Zoom app, streams transcripts via RTMS, picks tools to fulfill requests, asks for approval when needed, and executes. No bot participant joins the meeting.
 
-This is different from a passive notetaker. A notetaker captures and displays information. An agent acts. It detects when you're speaking to it, decides what tool to use, and executes actions in the meeting. The key insight: your app doesn't need to be a visible side panel. It can run in the background, show everyone it's ready through Zoom's Dynamic Indicator, and pop open only when it wants to give advice or take action.
+A notetaker captures and displays information. An agent acts. It detects when you're speaking to it, decides what tool to use, and executes actions in the meeting. Your app doesn't need to be a visible side panel. It can run in the background, show everyone it's ready through Zoom's Dynamic Indicator, and pop open only when it needs to.
 
 As AI assistants become standard in workplace tools, users will expect them in meetings too. This blueprint shows how to build that experience natively on Zoom.
 
 ### Why build inside Zoom?
 
-External meeting tools—apps that run alongside Zoom on your desktop—can capture audio and display notes in a separate window. But they can't do what a native Zoom App can:
+External meeting tools (apps that run alongside Zoom on your desktop) can capture audio and display notes in a separate window. But they can't do what a native Zoom App can:
 
 | Capability | External App | Native Zoom App |
 |------------|--------------|-----------------|
@@ -45,7 +45,7 @@ External meeting tools—apps that run alongside Zoom on your desktop—can capt
 | Access participant context | No | Yes |
 | Run without a visible window | No | Yes |
 
-These aren't special privileges granted to select partners. They're platform capabilities available to any developer through the Zoom Apps SDK. The Dynamic Indicator, the ability to post to chat, meeting controls, Collaborate mode—all documented, all accessible. This blueprint connects the dots.
+These aren't special privileges granted to select partners. They're platform capabilities available to any developer through the Zoom Apps SDK. The Dynamic Indicator, posting to chat, meeting controls, Collaborate mode: all documented, all accessible. This blueprint shows how to put them together.
 
 **What you'll need:**
 
@@ -82,13 +82,13 @@ The agentic architecture builds on the transcript pipeline from the notetaker bl
 
 ### How it works
 
-1. **Transcript arrives** — RTMS delivers each phrase as it's spoken
-2. **Command detection** — Backend scans for trigger phrases ("Arlo, ...")
-3. **Tool selection** — LLM picks the right tool based on the request
-4. **Policy check** — Server decides if this action needs approval
-5. **Approval (if needed)** — Owner sees a sheet in their panel and confirms
-6. **Execution** — Action runs (post to chat, start timer, share notes)
-7. **Indicator update** — Dynamic Indicator shows status to all participants
+1. **Transcript arrives**: RTMS delivers each phrase as it's spoken
+2. **Command detection**: Backend scans for trigger phrases ("Arlo, ...")
+3. **Tool selection**: LLM picks the right tool based on the request
+4. **Policy check**: Server decides if this action needs approval
+5. **Approval (if needed)**: Owner sees a sheet in their panel and confirms
+6. **Execution**: Action runs (post to chat, start timer, share notes)
+7. **Indicator update**: Dynamic Indicator shows status to all participants
 
 ```mermaid
 flowchart TB
@@ -124,7 +124,7 @@ There are three ways to build AI for Zoom meetings. Each has trade-offs:
 
 **External apps** (like desktop note-takers) run alongside Zoom. They capture audio through system permissions and display notes in a separate window. They work, but they're invisible to other participants and can't interact with the meeting itself.
 
-**Native Zoom Apps** run inside the meeting. They don't appear in the roster, they can show presence through the Dynamic Indicator, and they have full access to meeting actions—posting to chat, starting timers, screen sharing, and more.
+**Native Zoom Apps** run inside the meeting. They don't appear in the roster, they can show presence through the Dynamic Indicator, and they have full access to meeting actions: posting to chat, starting timers, screen sharing, and more.
 
 | Capability | Meeting Bot | External App | Native Zoom App |
 |------------|-------------|--------------|-----------------|
@@ -136,7 +136,7 @@ There are three ways to build AI for Zoom meetings. Each has trade-offs:
 | Collaborate screen share | No | No | Yes |
 | Works for all participants | Yes | Host only | Yes (Guest mode) |
 
-The Dynamic Indicator is particularly powerful—it shows all participants that your agent is present and what it's doing, without taking up a video tile or appearing in the roster. This is how you build an agent that keeps the meeting for humans while still showing everyone it's ready to help.
+The Dynamic Indicator shows all participants that your agent is present and what it's doing, without taking up a video tile or appearing in the roster. The meeting stays for humans; the agent stays ready to help.
 
 ---
 
@@ -214,7 +214,7 @@ The agent receives a request, asks an LLM to pick a tool, checks if approval is 
 
 **Output:** `{ tool: "post_to_chat", params: { content: "..." } }`
 
-The key insight: the LLM that picks tools should NOT see transcript content. Give it the meeting state as fixed sentences (who's speaking, how long it's been running, whether notes exist) but never the transcript itself.
+The LLM that picks tools should not see transcript content. Give it the meeting state as fixed sentences (who's speaking, how long it's been running, whether notes exist) but never the transcript itself.
 
 ```javascript
 const TOOL_SELECTION_PROMPT = `You are a meeting assistant. Based on the user's request, pick the most appropriate tool.
@@ -357,7 +357,7 @@ async function handleApprovalResponse(approvalId, approved) {
 
 ### Part 4: The Dynamic Indicator
 
-The Dynamic Indicator shows all meeting participants what your agent is doing. It appears in Zoom's meeting window—not in your app's panel—so everyone sees it even if they haven't opened your app.
+The Dynamic Indicator shows all meeting participants what your agent is doing. It appears in Zoom's meeting window, not in your app's panel, so everyone sees it even if they haven't opened your app.
 
 #### Setting the indicator
 
@@ -397,12 +397,7 @@ async function setIndicator(status) {
 
 #### Why the Dynamic Indicator matters
 
-The Dynamic Indicator is what makes an agent feel present without being intrusive. Meeting bots take up a video tile and appear in the roster. The Dynamic Indicator shows everyone that an agent is active—and what it's doing—without any of that overhead.
-
-This is how you build an agent that:
-- Shows presence to all participants
-- Doesn't interrupt the meeting visually
-- Communicates status without requiring everyone to open your app
+Meeting bots take up a video tile and appear in the roster. The Dynamic Indicator shows everyone that an agent is active and what it's doing, without any of that overhead. Presence without intrusion.
 
 ### Part 5: Running the Reference Implementation
 
@@ -532,7 +527,7 @@ The patterns above work for development. For production deployments, consider:
 | **WebSockets** | Single instance | Redis pub/sub |
 | **Tool execution** | Synchronous | Queue with retries |
 
-**Security:** Never let the LLM see raw transcript content when selecting tools. The model receives meeting state as fixed sentences, not content. All LLM outputs are treated as untrusted—rebuild any URLs or identifiers from known fields.
+**Security:** Never let the LLM see raw transcript content when selecting tools. The model receives meeting state as fixed sentences, not content. Treat all LLM outputs as untrusted. Rebuild URLs and identifiers from known fields.
 
 **Rate limiting:** Voice commands can trigger rapid requests. Debounce command detection and rate-limit tool execution per meeting.
 
@@ -560,8 +555,8 @@ Use this checklist to verify the implementation:
 
 ## Related Resources
 
-- [Arlo Repository](https://github.com/zoom/arlo) — Reference implementation
-- [AI Meeting Notetaker Blueprint](../ai-meeting-notetaker/) — Transcript streaming and extraction without the agentic layer
-- [RTMS Documentation](https://developers.zoom.us/docs/rtms/) — Realtime Media Streams API reference
-- [Zoom Apps SDK](https://developers.zoom.us/docs/zoom-apps/) — Building in-meeting experiences
-- [Dynamic Indicator Guide](https://developers.zoom.us/docs/zoom-apps/dynamic-indicator/) — Showing agent status
+- [Arlo Repository](https://github.com/zoom/arlo): Reference implementation
+- [AI Meeting Notetaker Blueprint](../ai-meeting-notetaker/): Transcript streaming and extraction without the agentic layer
+- [RTMS Documentation](https://developers.zoom.us/docs/rtms/): Realtime Media Streams API reference
+- [Zoom Apps SDK](https://developers.zoom.us/docs/zoom-apps/): Building in-meeting experiences
+- [Dynamic Indicator Guide](https://developers.zoom.us/docs/zoom-apps/dynamic-indicator/): Showing agent status
